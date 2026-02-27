@@ -260,7 +260,30 @@ function typeLine() {
   const line = lines[lineIdx];
   if (charIdx===0) { currentSpan=document.createElement('span'); currentSpan.classList.add('intro-line'); introEl.appendChild(currentSpan); }
   if (charIdx < line.length) { currentSpan.textContent=line.slice(0,charIdx+1); charIdx++; playClick(); setTimeout(typeLine,14); }
-  else { currentSpan.textContent=line||'\u00a0'; lineIdx++; charIdx=0; setTimeout(typeLine, line===''?40:line.startsWith('>')?90:30); }
+  else {
+    currentSpan.textContent=line||'\u00a0';
+    lineIdx++; charIdx=0;
+      if (lineIdx === lines.length) {
+      // show "press any key" prompt with blinking cursor
+      const prompt = document.createElement('span');
+      prompt.classList.add('intro-line');
+      prompt.style.marginTop = '1rem';
+      prompt.style.color = '#00aaff';
+      prompt.innerHTML = '[ PRESS ANY KEY TO CONTINUE ]<span class="cursor"></span>';
+      introEl.appendChild(prompt);
+      const launch = () => {
+        document.removeEventListener('keydown', launch);
+        introOverlay.removeEventListener('click', launch);
+        introOverlay.style.transition = 'opacity 0.5s ease';
+        introOverlay.style.opacity = '0';
+        setTimeout(() => { introOverlay.style.display='none'; mainEl.classList.add('visible'); }, 500);
+      };
+      document.addEventListener('keydown', launch);
+      introOverlay.addEventListener('click', launch);
+    } else {
+      setTimeout(typeLine, line===''?40:line.startsWith('>')?90:30);
+    }
+  }
 }
 setTimeout(typeLine, 300);
 
