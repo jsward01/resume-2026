@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonathan Sward — Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0e1a;
+    color: #c9d1e0;
+    padding: 2rem;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #0d1117;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #1e2d40;
+    box-shadow: 0 0 40px rgba(0,255,170,0.06), 0 0 80px rgba(0,120,255,0.04);
+  }
+
+  /* HEADER */
+  header {
+    background: #080b12;
+    padding: 2.4rem 2.8rem 2rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #1a2740;
+  }
+
+  /* Scanline overlay */
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,255,170,0.015) 2px,
+      rgba(0,255,170,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Corner bracket decoration */
+  header::after {
+    content: '';
+    position: absolute;
+    top: 12px; right: 16px;
+    width: 60px; height: 60px;
+    border-top: 2px solid #00ffaa33;
+    border-right: 2px solid #00ffaa33;
+    border-radius: 0 4px 0 0;
+  }
+
+  .corner-bl {
+    position: absolute;
+    bottom: 12px; left: 16px;
+    width: 40px; height: 40px;
+    border-bottom: 2px solid #00aaff33;
+    border-left: 2px solid #00aaff33;
+    border-radius: 0 0 0 4px;
+  }
+
+  .prompt {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: #00ffaa;
+    margin-bottom: 0.6rem;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: #e8edf5;
+  }
+
+  h1 span {
+    color: #00ffaa;
+  }
+
+  .tagline {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: #00aaff;
+    margin-top: 0.5rem;
+    margin-bottom: 1.3rem;
+    letter-spacing: 1px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: #7a8fa6;
+  }
+  .contact-row a { color: #00aaff; text-decoration: none; }
+  .contact-row a:hover { color: #00ffaa; }
+  .contact-row span { display: flex; align-items: center; gap: 0.4rem; }
+  .contact-row span::before { content: '//'; color: #1e3a50; font-size: 0.65rem; }
+
+  /* BODY LAYOUT */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+  }
+
+  .main { padding: 2rem 2rem 2rem 2.8rem; border-right: 1px solid #1a2230; }
+  .sidebar { padding: 2rem 1.6rem; background: #090c13; }
+
+  /* SECTION */
+  .section { margin-bottom: 1.8rem; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #00ffaa;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #1a2740;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-title::before { content: '> '; opacity: 0.5; }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #1a2740, transparent);
+    margin-left: 0.5rem;
+  }
+
+  /* EXPERIENCE */
+  .job { margin-bottom: 1.2rem; padding-left: 0.8rem; border-left: 2px solid #1a3050; }
+  .job:hover { border-left-color: #00ffaa44; }
+  .job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .job-title { font-weight: 700; font-size: 0.92rem; color: #e8edf5; }
+  .job-company { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: #00aaff; margin-top: 2px; }
+  .job-date {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: #00ffaa;
+    background: #001a0e;
+    border: 1px solid #00ffaa22;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* SUMMARY */
+  .summary-text { color: #7a8fa6; font-size: 0.87rem; line-height: 1.75; }
+
+  /* PROJECTS */
+  .project-list { list-style: none; }
+  .project-list li {
+    padding: 0.4rem 0;
+    color: #7a8fa6;
+    font-size: 0.86rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    border-bottom: 1px solid #111820;
+  }
+  .project-list li:last-child { border-bottom: none; }
+  .project-list li::before {
+    content: '▸';
+    color: #00ffaa;
+    font-size: 0.7rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .project-list a { color: #00aaff; text-decoration: none; }
+  .project-list a:hover { color: #00ffaa; }
+
+  /* SIDEBAR */
+  .skill-group { margin-bottom: 1.2rem; }
+  .skill-group-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #3a5068;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .tag {
+    background: #0d1929;
+    color: #00aaff;
+    border: 1px solid #1a3050;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 3px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: #00ffaa44; color: #00ffaa; }
+
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.82rem;
+    color: #8a9ab0;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 0.4rem 0.6rem;
+    background: #0d1929;
+    border: 1px solid #1a3050;
+    border-radius: 4px;
+    border-left: 3px solid #00ffaa44;
+  }
+  .cert-item::before {
+    content: '✦';
+    color: #00ffaa;
+    font-size: 0.6rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .edu-school { font-weight: 700; font-size: 0.88rem; color: #c9d1e0; }
+  .edu-degree { font-size: 0.8rem; color: #5a7a96; margin-top: 3px; line-height: 1.4; }
+  .edu-year {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: #00ffaa;
+    margin-top: 4px;
+  }
+
+  /* Status bar */
+  .statusbar {
+    background: #060810;
+    border-top: 1px solid #1a2230;
+    padding: 0.4rem 2.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #2a4060;
+    display: flex;
+    gap: 2rem;
+  }
+  .statusbar span { color: #00ffaa; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="corner-bl"></div>
+    <div class="prompt">$ whoami</div>
+    <h1>Jonathan <span>Sward</span></h1>
+    <div class="tagline">// IT Support Specialist · Help Desk · Desktop Support</div>
+    <div class="contact-row">
+      <span>Aurora, CO</span>
+      <span>720-474-8460</span>
+      <span><a href="mailto:jsward01@gmail.com">jsward01@gmail.com</a></span>
+      <span><a href="https://linkedin.com/in/jonathan-sward-34a1a280" target="_blank">linkedin</a></span>
+      <span><a href="https://github.com/jsward01/SnipForge" target="_blank">github</a></span>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="main">
+
+      <div class="section">
+        <div class="section-title">Summary</div>
+        <p class="summary-text">
+          IT Support Specialist with CompTIA A+, Network+, and Security+ certifications and hands-on experience supporting Windows, macOS, and Linux environments. Proven ability to troubleshoot hardware, software, and network issues across enterprise and residential settings while delivering clear, customer-focused communication. Background in healthcare and technical training adds strong documentation, process improvement, and user support capabilities.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Experience</div>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <div class="job-title">Software Support Specialist</div>
+              <div class="job-company">Tuff Shed, Inc.</div>
+            </div>
+            <div class="job-date">2025</div>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <div class="job-title">On-Call IT Technician</div>
+              <div class="job-company">Geeks On Site</div>
+            </div>
+            <div class="job-date">2024 – Present</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Home Lab &amp; Projects</div>
+        <ul class="project-list">
+          <li>Proxmox virtualization lab running multiple Linux VMs for hands-on systems practice</li>
+          <li>Docker-based self-hosted services stack for containerization experience</li>
+          <li>n8n automation workflows for process automation and integration testing</li>
+          <li>Linux installation and configuration projects across various distributions</li>
+          <li>Website development and <a href="https://github.com/jsward01/SnipForge" target="_blank">SnipForge</a> — personal GitHub project</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="sidebar">
+
+      <div class="section">
+        <div class="section-title">Certifications</div>
+        <div class="cert-item">CompTIA Secure Infrastructure Specialist (CSIS)</div>
+        <div class="cert-item">CompTIA A+</div>
+        <div class="cert-item">CompTIA Network+</div>
+        <div class="cert-item">CompTIA Security+</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Operating Systems</div>
+          <div class="skill-tags">
+            <span class="tag">Windows 10/11</span>
+            <span class="tag">Linux</span>
+            <span class="tag">macOS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Help Desk</div>
+          <div class="skill-tags">
+            <span class="tag">Ticketing</span>
+            <span class="tag">Remote Support</span>
+            <span class="tag">Provisioning</span>
+            <span class="tag">Device Imaging</span>
+            <span class="tag">HW Troubleshooting</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Systems & Cloud</div>
+          <div class="skill-tags">
+            <span class="tag">Active Directory</span>
+            <span class="tag">Azure</span>
+            <span class="tag">M365</span>
+            <span class="tag">Salesforce</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Networking</div>
+          <div class="skill-tags">
+            <span class="tag">TCP/IP</span>
+            <span class="tag">DNS</span>
+            <span class="tag">DHCP</span>
+            <span class="tag">Wi-Fi</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Tools</div>
+          <div class="skill-tags">
+            <span class="tag">Docker</span>
+            <span class="tag">n8n</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Proxmox</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="edu-school">California Institute of Applied Technology</div>
+        <div class="edu-degree">Computer Systems Networking &amp; Telecommunications</div>
+        <div class="edu-year">2024</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="statusbar">
+    STATUS: <span>AVAILABLE</span> &nbsp;|&nbsp; CERT: <span>CompTIA CSIS</span> &nbsp;|&nbsp; LOCATION: <span>Aurora, CO</span>
+  </div>
+
+</div>
+</body>
+</html>
