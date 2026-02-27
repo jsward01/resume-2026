@@ -61,9 +61,15 @@
   .skill-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
   .tag { background: rgba(13,25,41,0.75); color: var(--blue); border: 1px solid #1a3050; font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; padding: 3px 9px; border-radius: 3px; transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s; cursor: default; }
   .tag:hover { border-color: var(--green); color: var(--green); background: rgba(0,26,14,0.8); transform: translateY(-2px); }
-  .cert-item { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.82rem; color: #8a9ab0; font-weight: 500; line-height: 1.4; padding: 0.45rem 0.7rem; background: rgba(13,25,41,0.65); border: 1px solid #1a3050; border-left: 3px solid #00ffaa44; border-radius: 4px; transition: border-left-color 0.2s, background 0.2s, transform 0.2s; cursor: default; }
+  .cert-item { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.55rem; font-size: 0.82rem; color: #8a9ab0; font-weight: 500; line-height: 1.4; padding: 0.45rem 0.7rem 0.45rem 2rem; background: rgba(13,25,41,0.65); border: 1px solid #1a3050; border-left: 3px solid #00ffaa44; border-radius: 4px; transition: border-left-color 0.2s, background 0.2s, transform 0.2s; cursor: pointer; position: relative; }
+  .cert-item::before { content: '✦'; color: var(--green); font-size: 0.6rem; position: absolute; left: 0.7rem; top: 0.55rem; }
   .cert-item:hover { border-left-color: var(--green); background: rgba(0,255,170,0.05); transform: translateX(3px); }
-  .cert-item::before { content: '✦'; color: var(--green); font-size: 0.6rem; margin-top: 3px; flex-shrink: 0; }
+  .cert-hint { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; color: #2a5040; transition: color 0.2s; }
+  .cert-item:hover .cert-hint { color: #00ffaa66; }
+  .cert-status { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; padding: 1px 6px; border-radius: 3px; display: inline-block; margin-top: 0.2rem; }
+  .cert-status.active { color: #00ffaa; background: rgba(0,255,170,0.1); border: 1px solid rgba(0,255,170,0.25); }
+  .cert-status.expired { color: #ff4455; background: rgba(255,40,60,0.1); border: 1px solid rgba(255,40,60,0.25); }
+  .cert-status.expiring { color: #ffaa00; background: rgba(255,170,0,0.1); border: 1px solid rgba(255,170,0,0.25); }
   .edu-school { font-weight: 700; font-size: 0.88rem; color: #c9d1e0; }
   .edu-degree { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
   .edu-year { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--green); margin-top: 4px; }
@@ -75,8 +81,12 @@
   .modal-overlay.open .modal { transform: translateY(0); }
   .modal-close { position: absolute; top: 1rem; right: 1rem; background: #1a2230; border: 1px solid #2a3a50; color: #7a8fa6; font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
   .modal-close:hover { border-color: var(--green); color: var(--green); }
+  .modal-status { position: absolute; top: 3.2rem; right: 1rem; font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; letter-spacing: 1.5px; }
+  .modal-status.active   { color: #00ffaa; background: rgba(0,255,170,0.1); border: 1px solid rgba(0,255,170,0.25); }
+  .modal-status.expiring { color: #ffaa00; background: rgba(255,170,0,0.1); border: 1px solid rgba(255,170,0,0.25); }
+  .modal-status.expired  { color: #ff4455; background: rgba(255,40,60,0.1);  border: 1px solid rgba(255,40,60,0.25); }
   .modal-prompt { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--green); opacity: 0.6; margin-bottom: 0.4rem; }
-  .modal-title { font-size: 1.15rem; font-weight: 800; color: #e8edf5; }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #e8edf5; padding-right: 7rem; }
   .modal-company { font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; color: var(--blue); margin-top: 0.2rem; }
   .modal-date { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; margin-bottom: 1.2rem; }
   .modal-divider { border: none; border-top: 1px solid #1a2740; margin-bottom: 1.2rem; }
@@ -137,10 +147,10 @@
       <div class="sidebar">
         <div class="section">
           <div class="section-title">Certifications</div>
-          <div class="cert-item">CompTIA Secure Infrastructure Specialist (CSIS)</div>
-          <div class="cert-item">CompTIA A+</div>
-          <div class="cert-item">CompTIA Network+</div>
-          <div class="cert-item">CompTIA Security+</div>
+          <div class="cert-item" data-cert="csis">CompTIA Secure Infrastructure Specialist (CSIS)<span class="cert-hint">// click to expand</span></div>
+          <div class="cert-item" data-cert="secplus">CompTIA Security+<span class="cert-hint">// click to expand</span></div>
+          <div class="cert-item" data-cert="netplus">CompTIA Network+<span class="cert-hint">// click to expand</span></div>
+          <div class="cert-item" data-cert="aplus">CompTIA A+<span class="cert-hint">// click to expand</span></div>
         </div>
         <div class="section">
           <div class="section-title">Skills</div>
@@ -161,10 +171,13 @@
     <div class="statusbar">STATUS: <span>AVAILABLE</span> &nbsp;|&nbsp; CERT: <span>CompTIA CSIS</span> &nbsp;|&nbsp; LOCATION: <span>Aurora, CO</span></div>
   </div>
 </div>
+
+<!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay">
-  <div class="modal" id="modal-box">
+  <div class="modal">
     <button class="modal-close" id="modal-close">[ close ]</button>
-    <div class="modal-prompt">$ cat experience.log</div>
+    <span class="modal-status" id="modal-status"></span>
+    <div class="modal-prompt" id="modal-prompt"></div>
     <div class="modal-title" id="modal-title"></div>
     <div class="modal-company" id="modal-company"></div>
     <div class="modal-date" id="modal-date"></div>
@@ -172,146 +185,162 @@
     <ul class="modal-bullets" id="modal-bullets"></ul>
   </div>
 </div>
+
 <script>
 // ── AUDIO ─────────────────────────────────────────────────────
-let audioCtx=null;
-function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
-function playClick(){try{const ac=getAudio(),buf=ac.createBuffer(1,ac.sampleRate*0.04,ac.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,8);const src=ac.createBufferSource(),gain=ac.createGain();src.buffer=buf;src.playbackRate.value=0.9+Math.random()*0.4;gain.gain.value=0.18+Math.random()*0.1;src.connect(gain);gain.connect(ac.destination);src.start();}catch(e){}}
-document.getElementById('intro').addEventListener('click',()=>getAudio(),{once:true});
+let audioCtx = null;
+function getAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playClick() {
+  try {
+    const ac = getAudio(), buf = ac.createBuffer(1, ac.sampleRate*0.04, ac.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random()*2-1) * Math.pow(1-i/data.length, 8);
+    const src = ac.createBufferSource(), gain = ac.createGain();
+    src.buffer = buf; src.playbackRate.value = 0.9+Math.random()*0.4; gain.gain.value = 0.18+Math.random()*0.1;
+    src.connect(gain); gain.connect(ac.destination); src.start();
+  } catch(e) {}
+}
+document.getElementById('intro').addEventListener('click', () => getAudio(), {once: true});
 
-// ── AURORA BOREALIS ───────────────────────────────────────────
-const canvas=document.getElementById('bg'), ctx=canvas.getContext('2d');
-let W, H, t=0;
-
-// Aurora bands — each is a flowing sinusoidal curtain
+// ── AURORA ────────────────────────────────────────────────────
+const canvas = document.getElementById('bg'), ctx = canvas.getContext('2d');
+let W, H, t = 0;
 const bands = [
-  { y: 0.25, amp: 0.10, freq: 0.8,  speed: 0.18, width: 0.28, hue: 160, sat: 100, phase: 0.0 },
-  { y: 0.35, amp: 0.08, freq: 1.1,  speed: 0.13, width: 0.22, hue: 185, sat: 90,  phase: 1.2 },
-  { y: 0.20, amp: 0.12, freq: 0.6,  speed: 0.22, width: 0.20, hue: 145, sat: 95,  phase: 2.5 },
-  { y: 0.42, amp: 0.07, freq: 1.4,  speed: 0.10, width: 0.18, hue: 200, sat: 85,  phase: 0.8 },
-  { y: 0.15, amp: 0.09, freq: 0.9,  speed: 0.16, width: 0.15, hue: 170, sat: 100, phase: 3.1 },
+  {y:0.25,amp:0.10,freq:0.8, speed:0.18,width:0.28,hue:160,sat:100,phase:0.0},
+  {y:0.35,amp:0.08,freq:1.1, speed:0.13,width:0.22,hue:185,sat:90, phase:1.2},
+  {y:0.20,amp:0.12,freq:0.6, speed:0.22,width:0.20,hue:145,sat:95, phase:2.5},
+  {y:0.42,amp:0.07,freq:1.4, speed:0.10,width:0.18,hue:200,sat:85, phase:0.8},
+  {y:0.15,amp:0.09,freq:0.9, speed:0.16,width:0.15,hue:170,sat:100,phase:3.1},
 ];
-
-// Star field
-const stars = Array.from({length:180}, () => ({
-  x: Math.random(), y: Math.random()*0.7,
-  r: Math.random()*1.2+0.2,
-  twinkle: Math.random()*Math.PI*2,
-  speed: 0.02+Math.random()*0.04
-}));
-
-function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
-
-function drawAurora(){
-  ctx.clearRect(0,0,W,H);
-  t += 0.004;
-
-  // deep space gradient background
+const stars = Array.from({length:180}, () => ({x:Math.random(),y:Math.random()*0.7,r:Math.random()*1.2+0.2,twinkle:Math.random()*Math.PI*2,speed:0.02+Math.random()*0.04}));
+function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+function drawAurora() {
+  ctx.clearRect(0,0,W,H); t += 0.004;
   const bg = ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0, '#010510');
-  bg.addColorStop(0.6, '#020a1a');
-  bg.addColorStop(1, '#030e22');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0,0,W,H);
-
-  // stars
-  stars.forEach(s => {
-    s.twinkle += s.speed;
-    const alpha = 0.4 + Math.sin(s.twinkle) * 0.35;
-    ctx.beginPath();
-    ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2);
-    ctx.fillStyle = `rgba(200,220,255,${alpha})`;
-    ctx.fill();
-  });
-
-  // aurora bands
-  bands.forEach((b, bi) => {
-    const steps = 120;
-    const baseY = b.y * H;
-
-    // draw as vertical "curtain" strips with gradient alpha
-    for (let i = 0; i < steps; i++) {
-      const x = (i / steps) * W;
-      const xNorm = i / steps;
-
-      // flowing wave: multiple freq components for organic look
-      const wave =
-        Math.sin(xNorm * b.freq * Math.PI * 2 + t * b.speed * 3 + b.phase) * b.amp * H +
-        Math.sin(xNorm * b.freq * 1.7 * Math.PI * 2 + t * b.speed * 1.5 + b.phase + 1) * b.amp * 0.4 * H;
-
-      const cy = baseY + wave;
-      const bandH = b.width * H;
-
-      // slow hue drift
-      const hue = b.hue + Math.sin(t * 0.3 + bi) * 15;
-
-      const grad = ctx.createLinearGradient(0, cy - bandH, 0, cy + bandH);
-      grad.addColorStop(0,   `hsla(${hue},${b.sat}%,55%,0)`);
-      grad.addColorStop(0.3, `hsla(${hue},${b.sat}%,60%,0.06)`);
-      grad.addColorStop(0.5, `hsla(${hue},${b.sat}%,65%,0.13)`);
-      grad.addColorStop(0.7, `hsla(${hue},${b.sat}%,60%,0.06)`);
-      grad.addColorStop(1,   `hsla(${hue},${b.sat}%,55%,0)`);
-
-      const stripW = W / steps + 1;
-      ctx.fillStyle = grad;
-      ctx.fillRect(x, cy - bandH, stripW, bandH * 2);
+  bg.addColorStop(0,'#010510'); bg.addColorStop(0.6,'#020a1a'); bg.addColorStop(1,'#030e22');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  stars.forEach(s => { s.twinkle+=s.speed; ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2); ctx.fillStyle=`rgba(200,220,255,${0.4+Math.sin(s.twinkle)*0.35})`; ctx.fill(); });
+  bands.forEach((b,bi) => {
+    const steps=120, baseY=b.y*H;
+    for (let i=0;i<steps;i++) {
+      const xn=i/steps, x=(i/steps)*W;
+      const wave = Math.sin(xn*b.freq*Math.PI*2+t*b.speed*3+b.phase)*b.amp*H + Math.sin(xn*b.freq*1.7*Math.PI*2+t*b.speed*1.5+b.phase+1)*b.amp*0.4*H;
+      const cy=baseY+wave, bH=b.width*H, hue=b.hue+Math.sin(t*0.3+bi)*15;
+      const grad=ctx.createLinearGradient(0,cy-bH,0,cy+bH);
+      grad.addColorStop(0,`hsla(${hue},${b.sat}%,55%,0)`); grad.addColorStop(0.3,`hsla(${hue},${b.sat}%,60%,0.06)`);
+      grad.addColorStop(0.5,`hsla(${hue},${b.sat}%,65%,0.13)`); grad.addColorStop(0.7,`hsla(${hue},${b.sat}%,60%,0.06)`);
+      grad.addColorStop(1,`hsla(${hue},${b.sat}%,55%,0)`);
+      ctx.fillStyle=grad; ctx.fillRect(x,cy-bH,W/steps+1,bH*2);
     }
-
-    // add a brighter core line along the wave
     ctx.beginPath();
-    for (let i = 0; i <= steps; i++) {
-      const x = (i / steps) * W;
-      const xNorm = i / steps;
-      const wave =
-        Math.sin(xNorm * b.freq * Math.PI*2 + t * b.speed * 3 + b.phase) * b.amp * H +
-        Math.sin(xNorm * b.freq * 1.7 * Math.PI*2 + t * b.speed * 1.5 + b.phase + 1) * b.amp * 0.4 * H;
-      const cy = baseY + wave;
-      i === 0 ? ctx.moveTo(x, cy) : ctx.lineTo(x, cy);
+    for (let i=0;i<=steps;i++) {
+      const xn=i/steps, x=(i/steps)*W;
+      const wave=Math.sin(xn*b.freq*Math.PI*2+t*b.speed*3+b.phase)*b.amp*H+Math.sin(xn*b.freq*1.7*Math.PI*2+t*b.speed*1.5+b.phase+1)*b.amp*0.4*H;
+      i===0?ctx.moveTo(x,baseY+wave):ctx.lineTo(x,baseY+wave);
     }
-    const hue = b.hue + Math.sin(t * 0.3 + bi) * 15;
-    ctx.strokeStyle = `hsla(${hue},100%,75%,0.18)`;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+    ctx.strokeStyle=`hsla(${b.hue+Math.sin(t*0.3+bi)*15},100%,75%,0.18)`; ctx.lineWidth=1.5; ctx.stroke();
   });
-
-  // subtle ground glow at bottom
-  const groundGlow = ctx.createLinearGradient(0, H*0.75, 0, H);
-  groundGlow.addColorStop(0, 'rgba(0,255,120,0)');
-  groundGlow.addColorStop(1, 'rgba(0,40,20,0.25)');
-  ctx.fillStyle = groundGlow;
-  ctx.fillRect(0, H*0.75, W, H*0.25);
-
+  const gg=ctx.createLinearGradient(0,H*0.75,0,H);
+  gg.addColorStop(0,'rgba(0,255,120,0)'); gg.addColorStop(1,'rgba(0,40,20,0.25)');
+  ctx.fillStyle=gg; ctx.fillRect(0,H*0.75,W,H*0.25);
   requestAnimationFrame(drawAurora);
 }
-
 resize(); drawAurora();
 window.addEventListener('resize', resize);
 
 // ── TERMINAL INTRO ────────────────────────────────────────────
-const lines=['> Initializing profile...','> Loading credentials...','  [OK] CompTIA A+','  [OK] CompTIA Network+','  [OK] CompTIA Security+','  [OK] CompTIA CSIS','> Verifying experience... done','> Starting jonathan-sward.resume',''];
-const introEl=document.getElementById('intro-text'),mainEl=document.getElementById('main'),introOverlay=document.getElementById('intro');
-let lineIdx=0,charIdx=0,currentSpan=null;
-function typeLine(){
-  if(lineIdx>=lines.length){introOverlay.style.transition='opacity 0.5s ease';introOverlay.style.opacity='0';setTimeout(()=>{introOverlay.style.display='none';mainEl.classList.add('visible');},500);return;}
-  const line=lines[lineIdx];
-  if(charIdx===0){currentSpan=document.createElement('span');currentSpan.classList.add('intro-line');introEl.appendChild(currentSpan);}
-  if(charIdx<line.length){currentSpan.textContent=line.slice(0,charIdx+1);charIdx++;playClick();setTimeout(typeLine,14);}
-  else{currentSpan.textContent=line||'\u00a0';lineIdx++;charIdx=0;setTimeout(typeLine,line===''?40:line.startsWith('>')?90:30);}
+const lines = ['> Initializing profile...','> Loading credentials...','  [OK] CompTIA A+','  [OK] CompTIA Network+','  [OK] CompTIA Security+','  [OK] CompTIA CSIS','> Verifying experience... done','> Starting jonathan-sward.resume',''];
+const introEl = document.getElementById('intro-text'), mainEl = document.getElementById('main'), introOverlay = document.getElementById('intro');
+let lineIdx=0, charIdx=0, currentSpan=null;
+function typeLine() {
+  if (lineIdx >= lines.length) {
+    introOverlay.style.transition='opacity 0.5s ease'; introOverlay.style.opacity='0';
+    setTimeout(()=>{introOverlay.style.display='none'; mainEl.classList.add('visible');}, 500);
+    return;
+  }
+  const line = lines[lineIdx];
+  if (charIdx===0) { currentSpan=document.createElement('span'); currentSpan.classList.add('intro-line'); introEl.appendChild(currentSpan); }
+  if (charIdx < line.length) { currentSpan.textContent=line.slice(0,charIdx+1); charIdx++; playClick(); setTimeout(typeLine,14); }
+  else { currentSpan.textContent=line||'\u00a0'; lineIdx++; charIdx=0; setTimeout(typeLine, line===''?40:line.startsWith('>')?90:30); }
 }
-setTimeout(typeLine,300);
+setTimeout(typeLine, 300);
+
+// ── MODAL ─────────────────────────────────────────────────────
+const overlay   = document.getElementById('modal-overlay');
+const closeBtn  = document.getElementById('modal-close');
+const mPrompt   = document.getElementById('modal-prompt');
+const mTitle    = document.getElementById('modal-title');
+const mCompany  = document.getElementById('modal-company');
+const mDate     = document.getElementById('modal-date');
+const mBullets  = document.getElementById('modal-bullets');
+const mStatus   = document.getElementById('modal-status');
+
+function showModal(prompt, title, company, date, bullets, status) {
+  mPrompt.textContent  = prompt;
+  mTitle.textContent   = title;
+  mCompany.textContent = company;
+  mDate.textContent    = date;
+  mBullets.innerHTML   = '';
+  bullets.forEach(b => { const li=document.createElement('li'); li.textContent=b; mBullets.appendChild(li); });
+  if (status) {
+    mStatus.textContent  = status.label.replace('● ','');
+    mStatus.className    = `modal-status ${status.cls}`;
+    mStatus.style.display = 'inline-block';
+  } else {
+    mStatus.style.display = 'none';
+  }
+  overlay.classList.add('open');
+}
+function closeModal() { overlay.classList.remove('open'); }
+closeBtn.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target===overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
 
 // ── JOB DATA ──────────────────────────────────────────────────
-const jobs={
-  tuffshed:{title:'Software Support Specialist',company:'Tuff Shed, Inc. — Denver, CO',date:'February 2025 – August 2025',bullets:['Managed IT support tickets using enterprise ticketing systems, ensuring timely resolution of technical issues','Provided technical support via phone and in-person for 100+ employees across multiple locations','Created and managed user accounts in Azure, Salesforce, and other business applications','Installed and configured operating systems, software applications, and productivity tools','Provisioned new equipment including laptops, mobile devices, and workstations for new hires','Documented solutions and maintained knowledge base for common technical issues']},
-  geeks:{title:'On-Call IT Technician',company:'Geeks On Site — Denver, CO',date:'November 2024 – Present',bullets:['Responded to on-site service calls for residential and small business customers','Troubleshot network connectivity issues and restored internet access for SOHO environments','Diagnosed and repaired hardware problems on laptops, desktops, printers, and external storage devices','Provided customer education on basic computer maintenance and security best practices','Worked under tight deadlines while maintaining excellent customer satisfaction ratings','Documented service calls and provided detailed reports to customers and management']}
+const jobs = {
+  tuffshed: { title:'Software Support Specialist', company:'Tuff Shed, Inc. — Denver, CO', date:'February 2025 – August 2025',
+    bullets:['Managed IT support tickets using enterprise ticketing systems, ensuring timely resolution of technical issues','Provided technical support via phone and in-person for 100+ employees across multiple locations','Created and managed user accounts in Azure, Salesforce, and other business applications','Installed and configured operating systems, software applications, and productivity tools','Provisioned new equipment including laptops, mobile devices, and workstations for new hires','Documented solutions and maintained knowledge base for common technical issues'] },
+  geeks: { title:'On-Call IT Technician', company:'Geeks On Site — Denver, CO', date:'November 2024 – Present',
+    bullets:['Responded to on-site service calls for residential and small business customers','Troubleshot network connectivity issues and restored internet access for SOHO environments','Diagnosed and repaired hardware problems on laptops, desktops, printers, and external storage devices','Provided customer education on basic computer maintenance and security best practices','Worked under tight deadlines while maintaining excellent customer satisfaction ratings','Documented service calls and provided detailed reports to customers and management'] }
 };
-const overlay=document.getElementById('modal-overlay'),closeBtn=document.getElementById('modal-close');
-function openModal(key){const d=jobs[key];document.getElementById('modal-title').textContent=d.title;document.getElementById('modal-company').textContent=d.company;document.getElementById('modal-date').textContent=d.date;const ul=document.getElementById('modal-bullets');ul.innerHTML='';d.bullets.forEach(b=>{const li=document.createElement('li');li.textContent=b;ul.appendChild(li);});overlay.classList.add('open');}
-function closeModal(){overlay.classList.remove('open');}
-document.querySelectorAll('.job').forEach(el=>el.addEventListener('click',()=>openModal(el.dataset.job)));
-closeBtn.addEventListener('click',closeModal);
-overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.querySelectorAll('.job').forEach(el => {
+  el.addEventListener('click', () => {
+    const d = jobs[el.dataset.job];
+    showModal('$ cat experience.log', d.title, d.company, d.date, d.bullets, null);
+  });
+});
+
+// ── CERT DATA ─────────────────────────────────────────────────
+const certs = {
+  csis:    { title:'CompTIA Secure Infrastructure Specialist – CSIS Stackable Certification', issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01') },
+  secplus: { title:'CompTIA Security+ ce Certification',  issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01') },
+  netplus: { title:'CompTIA Network+ ce Certification',   issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01') },
+  aplus:   { title:'CompTIA A+ Certification',            issued:'May 2024', expires:'May 2027', expiresDate: new Date('2027-05-01') },
+};
+
+function getCertStatus(expiresDate) {
+  const now = new Date();
+  const msLeft = expiresDate - now;
+  const daysLeft = msLeft / (1000 * 60 * 60 * 24);
+  if (daysLeft < 0)   return { label: '● INACTIVE',         cls: 'expired' };
+  if (daysLeft < 180) return { label: '● EXPIRING SOON',    cls: 'expiring' };
+  return               { label: '● ACTIVE',                 cls: 'active' };
+}
+
+// inject status badges into cert items
+document.querySelectorAll('.cert-item').forEach(el => {
+  const d = certs[el.dataset.cert];
+  const status = getCertStatus(d.expiresDate);
+  const badge = document.createElement('span');
+  badge.className = `cert-status ${status.cls}`;
+  badge.textContent = status.label;
+  // badge only shown in modal, not injected into the card
+  void badge; // unused on card
+
+  el.addEventListener('click', () => {
+    showModal('$ cat certification.log', d.title, 'CompTIA', `Issued ${d.issued} · Expires ${d.expires}`,
+      [`Issuing Organization: CompTIA`, `Issue Date: ${d.issued}`, `Expiration Date: ${d.expires}`, `Credential ID: COMP001022132549`], status);
+  });
+});
 </script>
 </body>
 </html>
