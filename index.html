@@ -120,10 +120,14 @@
       <div class="main">
         <div class="section">
           <div class="section-title">Summary</div>
-          <p class="summary-text">IT Support Specialist with CompTIA A+, Network+, and Security+ certifications and hands-on experience supporting Windows, macOS, and Linux environments. Proven ability to troubleshoot hardware, software, and network issues across enterprise and residential settings while delivering clear, customer-focused communication. Background in healthcare and technical training adds strong documentation, process improvement, and user support capabilities.</p>
+          <p class="summary-text">IT Support Specialist with CompTIA A+, Network+, and Security+ certifications and AWS Certified Cloud Practitioner credential, with hands-on experience supporting Windows, macOS, and Linux environments. Proven ability to troubleshoot hardware, software, and network issues across enterprise and residential settings while delivering clear, customer-focused communication. Background in healthcare and technical training adds strong documentation, process improvement, and user support capabilities.</p>
         </div>
         <div class="section">
           <div class="section-title">Experience</div>
+          <div class="job" data-job="bluespruce">
+            <div class="job-header"><div><div class="job-title">Owner & IT Consultant</div><div class="job-company">Blue Spruce IT Solutions, LLC — Aurora, CO</div></div><div class="job-date">Aug 2025 – Present</div></div>
+            <div class="job-hint">// click to expand</div>
+          </div>
           <div class="job" data-job="tuffshed">
             <div class="job-header"><div><div class="job-title">Software Support Specialist</div><div class="job-company">Tuff Shed, Inc. — Denver, CO</div></div><div class="job-date">Feb–Aug 2025</div></div>
             <div class="job-hint">// click to expand</div>
@@ -140,14 +144,16 @@
             <li>Docker-based self-hosted services stack for containerization experience</li>
             <li>n8n automation workflows for process automation and integration testing</li>
             <li>Linux installation and configuration projects across various distributions</li>
+            <li>Developing Earn Your A — a full-stack student accountability app connecting academic performance to real-world rewards, featuring an AI-powered assignment planner, customizable incentive logic, and multi-channel notifications (SMS via Twilio, email via Resend)</li>
             <li>Website development and <a href="https://github.com/jsward01/SnipForge" target="_blank">SnipForge</a> — personal GitHub project</li>
+            <li>Designed and built <a href="https://www.bluespruceits.com" target="_blank">bluespruceits.com</a> — business website for Blue Spruce IT Solutions, LLC</li>
           </ul>
         </div>
       </div>
       <div class="sidebar">
         <div class="section">
           <div class="section-title">Certifications</div>
-          <div class="cert-item" data-cert="csis">CompTIA Secure Infrastructure Specialist (CSIS)<span class="cert-hint">// click to expand</span></div>
+          <div class="cert-item" data-cert="aws">AWS Certified Cloud Practitioner<span class="cert-hint">// click to expand</span></div>
           <div class="cert-item" data-cert="secplus">CompTIA Security+<span class="cert-hint">// click to expand</span></div>
           <div class="cert-item" data-cert="netplus">CompTIA Network+<span class="cert-hint">// click to expand</span></div>
           <div class="cert-item" data-cert="aplus">CompTIA A+<span class="cert-hint">// click to expand</span></div>
@@ -248,7 +254,7 @@ resize(); drawAurora();
 window.addEventListener('resize', resize);
 
 // ── TERMINAL INTRO ────────────────────────────────────────────
-const lines = ['> Initializing profile...','> Loading credentials...','  [OK] CompTIA A+','  [OK] CompTIA Network+','  [OK] CompTIA Security+','  [OK] CompTIA CSIS','> Verifying experience... done','> Starting jonathan-sward.resume',''];
+const lines = ['> Initializing profile...','> Loading credentials...','  [OK] CompTIA A+','  [OK] CompTIA Network+','  [OK] CompTIA Security+','  [OK] AWS Certified Cloud Practitioner','> Verifying experience... done','> Starting jonathan-sward.resume',''];
 const introEl = document.getElementById('intro-text'), mainEl = document.getElementById('main'), introOverlay = document.getElementById('intro');
 let lineIdx=0, charIdx=0, currentSpan=null;
 function typeLine() {
@@ -320,6 +326,8 @@ document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); 
 
 // ── JOB DATA ──────────────────────────────────────────────────
 const jobs = {
+  bluespruce: { title:'Owner & IT Consultant', company:'Blue Spruce IT Solutions, LLC — Aurora, CO', date:'August 2025 – Present',
+    bullets:['Founded and operate an independent IT support business providing Tier 1–2 on-site technical assistance for residential and small business clients across the Denver metro area','Diagnose and resolve hardware, software, networking, and connectivity issues across Windows, macOS, and Linux environments — managing every engagement from initial triage to resolution and follow-up documentation','Configure routers, switches, and wireless access points, and provide cybersecurity guidance and best practices to clients','Maintain detailed service records and client-facing documentation for all support activities','Consistently maintain high customer satisfaction through clear communication, timely resolution, and professional service delivery'] },
   tuffshed: { title:'Software Support Specialist', company:'Tuff Shed, Inc. — Denver, CO', date:'February 2025 – August 2025',
     bullets:['Managed IT support tickets using enterprise ticketing systems, ensuring timely resolution of technical issues','Provided technical support via phone and in-person for 100+ employees across multiple locations','Created and managed user accounts in Azure, Salesforce, and other business applications','Installed and configured operating systems, software applications, and productivity tools','Provisioned new equipment including laptops, mobile devices, and workstations for new hires','Documented solutions and maintained knowledge base for common technical issues'] },
   geeks: { title:'On-Call IT Technician', company:'Geeks On Site — Denver, CO', date:'November 2024 – Present',
@@ -334,10 +342,11 @@ document.querySelectorAll('.job').forEach(el => {
 
 // ── CERT DATA ─────────────────────────────────────────────────
 const certs = {
-  csis:    { title:'CompTIA Secure Infrastructure Specialist – CSIS Stackable Certification', issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01') },
-  secplus: { title:'CompTIA Security+ ce Certification',  issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01') },
-  netplus: { title:'CompTIA Network+ ce Certification',   issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01') },
-  aplus:   { title:'CompTIA A+ Certification',            issued:'May 2024', expires:'May 2027', expiresDate: new Date('2027-05-01') },
+  aws:     { title:'AWS Certified Cloud Practitioner', issued:'Aug 2026', expires:'Aug 2029', expiresDate: new Date('2029-08-30'), credId: '4e8751a6261e4d4092133ecc549222d3' },
+  csis:    { title:'CompTIA Secure Infrastructure Specialist – CSIS Stackable Certification', issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01'), credId: 'COMP001022132549' },
+  secplus: { title:'CompTIA Security+ ce Certification',  issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01'), credId: 'COMP001022132549' },
+  netplus: { title:'CompTIA Network+ ce Certification',   issued:'Oct 2024', expires:'Oct 2027', expiresDate: new Date('2027-10-01'), credId: 'COMP001022132549' },
+  aplus:   { title:'CompTIA A+ Certification',            issued:'May 2024', expires:'May 2027', expiresDate: new Date('2027-05-01'), credId: 'COMP001022132549' },
 };
 
 function getCertStatus(expiresDate) {
@@ -353,6 +362,7 @@ function getCertStatus(expiresDate) {
 document.querySelectorAll('.cert-item').forEach(el => {
   const d = certs[el.dataset.cert];
   const status = getCertStatus(d.expiresDate);
+  const issuer = el.dataset.cert === 'aws' ? 'Amazon Web Services' : 'CompTIA';
   const badge = document.createElement('span');
   badge.className = `cert-status ${status.cls}`;
   badge.textContent = status.label;
@@ -360,8 +370,8 @@ document.querySelectorAll('.cert-item').forEach(el => {
   void badge; // unused on card
 
   el.addEventListener('click', () => {
-    showModal('$ cat certification.log', d.title, 'CompTIA', `Issued ${d.issued} · Expires ${d.expires}`,
-      [`Issuing Organization: CompTIA`, `Issue Date: ${d.issued}`, `Expiration Date: ${d.expires}`, `Credential ID: COMP001022132549`], status);
+    showModal('$ cat certification.log', d.title, issuer, `Issued ${d.issued} · Expires ${d.expires}`,
+      [`Issuing Organization: ${issuer}`, `Issue Date: ${d.issued}`, `Expiration Date: ${d.expires}`, `Credential ID: ${d.credId}`], status);
   });
 });
 </script>
